@@ -4,7 +4,9 @@ Living state of the build. Read before every task. Newest entries first within s
 
 ## Now
 
-PHASE 1B CODE COMPLETE (Docker, run.sh, backup/restore, Makefile — all integration-
+README done (api guide, merge semantics, 5 mermaid architecture diagrams, ops
+runbook). Submission prep: test-data sample, GitHub publish, frontend scaffold.
+Previously: PHASE 1B CODE COMPLETE (Docker, run.sh, backup/restore, Makefile — all integration-
 tested end to end: make start → backup → mutate → dry-run inert → restore rolls
 back → stop, port free). Next: README (Phase 1A sections + Operations runbook) +
 test-data/case_v2_sample.json, then GitHub publish.
@@ -52,10 +54,7 @@ test-data/case_v2_sample.json, then GitHub publish.
 
 ## Next
 
-1. README: Phase 1A sections (run instructions, 4 curl examples, decisions
-   distilled) + the Operations runbook (build/deploy, verify health, backup/
-   restore, debug failed startup, triage failing requests by error code).
-2. test-data/case_v2_sample.json — hand-written follow-up exercising every merge
+1. test-data/case_v2_sample.json — hand-written follow-up exercising every merge
    status; live-session rehearsal payload.
 3. GitHub repo + push (need repo name + real collaborator handle from Gaurav).
 4. Frontend scaffold (Vite+React+TS) + live-session dry run.

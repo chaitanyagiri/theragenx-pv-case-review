@@ -4,6 +4,10 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **README.** API guide with real captured outputs, merge-semantics table with every
+  documented judgment call, five mermaid architecture diagrams (integration, UML
+  sequence, UML class, data, devops), and the Operations runbook written against
+  tested reality. Why: the front door for evaluators and the 2am doc for operators.
 - **Makefile — Phase 1B complete.** .PHONY delegating targets over the ops scripts
   with a self-documenting default `help` goal. Why: `make` is the universal front
   door; logic stays in the scripts per KISS. Whole ops layer integration-tested:
