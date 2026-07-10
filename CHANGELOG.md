@@ -4,6 +4,13 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Merge core.** Domain model (FieldStatus/FieldValue/MergedField/CaseRecord),
+  validated CasePayload DTO, and the pure MergeService: baseline + follow-ups through
+  one pipeline, value-only comparison, untouched carry-forward, verbatim
+  missing_fields, server-assigned versions. 11 merge tests. Review fixes folded in:
+  nested-container validation (null section was NPE→500), immutable stored maps,
+  classification coverage. Why: this is the graded centerpiece — correctness and
+  edge cases locked down before any HTTP surface exists.
 - **`common/` layer.** Response envelope `{success, data|error, trace_id}` with
   namespaced error codes, global exception handler (explicit mappings for Spring
   dispatch errors — super-review caught them collapsing into 500s), trace-id filter

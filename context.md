@@ -4,11 +4,15 @@ Living state of the build. Read before every task. Newest entries first within s
 
 ## Now
 
-`common/` layer landed (envelope, error codes, exception handler, trace-id filter).
-Next slice: `cases` model + MergeService.
+Merge core landed (model + pure MergeService, 11 merge tests). Next slice: cases
+repository + bootstrap + endpoints.
 
 ## Done
 
+- 2026-07-10 — `cases` core: FieldStatus/FieldValue/MergedField/CaseRecord model,
+  Jakarta-validated CasePayload, pure MergeService (baseline + follow-up through one
+  pipeline). Review MEDIUMs fixed in-slice: null-section validation (was NPE→500),
+  unmodifiable stored maps, classification tests. 16 tests green.
 - 2026-07-10 — `common/` slice: ApiResponse envelope, namespaced ErrorCodes,
   GlobalExceptionHandler (incl. explicit handlers for Spring dispatch errors after
   super-review H1), TraceIdFilter + MDC log pattern, snake_case Jackson. 5 tests green;
@@ -19,9 +23,11 @@ Next slice: `cases` model + MergeService.
 
 ## Next
 
-1. `cases` slice: model + MergeService (pure) + unit tests → repository → bootstrap → endpoints.
+1. `cases` slice part 2: CaseRepository (ConcurrentHashMap, atomic compute, history) →
+   CaseBootstrap (case_v1.json through merge pipeline) → endpoints (GET /cases,
+   GET /cases/{id}, POST follow-ups, PUT upsert).
 2. `queries` + `health` slices.
-3. README with curl examples. Then Phase 1B ops.
+3. README with curl examples + test-data/case_v2_sample.json. Then Phase 1B ops.
 
 Open review items (all MEDIUM, deliberately deferred — user chose to land the slice):
 - M1: TraceIdFilter has no pinned precedence → `@Order(HIGHEST_PRECEDENCE)`.
@@ -32,6 +38,11 @@ Open review items (all MEDIUM, deliberately deferred — user chose to land the 
 
 ## Problems & solutions
 
+- 2026-07-10 — **Container-element `@NotNull` gaps**: `Map<String, Map<...>>` with only
+  innermost constraints lets `{"sections": {"patient": null}}` through validation →
+  NPE → 500. Root cause: `getOrDefault` returns a PRESENT null, doesn't substitute.
+  Fix: `@NotNull` on every container level you dereference. Lesson: validate each
+  nesting level, and never trust getOrDefault around null-valued keys.
 - 2026-07-10 — **Greedy `@ExceptionHandler(Exception.class)` swallowed Spring's own
   dispatch exceptions** (super-review H1): unknown route / wrong method / bad content
   type became 500 `system.unexpected` + ERROR stacktraces instead of 404/405/415.
