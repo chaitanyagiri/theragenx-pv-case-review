@@ -4,6 +4,11 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Makefile — Phase 1B complete.** .PHONY delegating targets over the ops scripts
+  with a self-documenting default `help` goal. Why: `make` is the universal front
+  door; logic stays in the scripts per KISS. Whole ops layer integration-tested:
+  start → backup → mutate → dry-run (inert) → restore (rolls back, idempotent) →
+  stop. Review: PASS; both MEDIUMs and five LOWs fixed pre-landing.
 - **Backup + restore scripts.** Storage is in-memory, so a restart erases state —
   these scripts are the answer. Backup checks the API envelope on every call and
   writes atomically (temp + mv, never-clobber filenames); restore PUTs verbatim

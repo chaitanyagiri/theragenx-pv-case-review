@@ -4,11 +4,17 @@ Living state of the build. Read before every task. Newest entries first within s
 
 ## Now
 
-ALL 7 ENDPOINTS DONE — Phase 1A code complete (41 tests). Next: 1A close-out slice
-(README + curl examples + test-data/case_v2_sample.json), then Phase 1B ops.
+PHASE 1B CODE COMPLETE (Docker, run.sh, backup/restore, Makefile — all integration-
+tested end to end: make start → backup → mutate → dry-run inert → restore rolls
+back → stop, port free). Next: README (Phase 1A sections + Operations runbook) +
+test-data/case_v2_sample.json, then GitHub publish.
 
 ## Done
 
+- 2026-07-10 — Makefile: .PHONY delegating layer, self-documenting `make help`
+  (default goal), runtime FILE guard on restore (parse-time ifndef trap avoided).
+  Phase 1B integration-verified end to end; ops super-review PASS, both MEDIUMs
+  (URL-encoding, trap quoting) + 5 LOWs fixed before landing.
 - 2026-07-10 — `ops/backup.sh` + `ops/restore.sh`: envelope-checked (success flag,
   not just HTTP) backup of all cases via GET /cases → atomic timestamped file
   (collision-proof suffix); restore via PUT (idempotent by API design, D6) with
@@ -46,11 +52,11 @@ ALL 7 ENDPOINTS DONE — Phase 1A code complete (41 tests). Next: 1A close-out s
 
 ## Next
 
-1. Phase 1A close-out: README (run instructions, 4 curl examples, decisions
-   distilled) + test-data/case_v2_sample.json (hand-written follow-up exercising
-   every merge status — doubles as live-session rehearsal payload).
-2. Phase 1B ops: Dockerfile + compose → ops/run.sh → backup.sh/restore.sh →
-   Makefile + Operations runbook. Each failure-path-tested.
+1. README: Phase 1A sections (run instructions, 4 curl examples, decisions
+   distilled) + the Operations runbook (build/deploy, verify health, backup/
+   restore, debug failed startup, triage failing requests by error code).
+2. test-data/case_v2_sample.json — hand-written follow-up exercising every merge
+   status; live-session rehearsal payload.
 3. GitHub repo + push (need repo name + real collaborator handle from Gaurav).
 4. Frontend scaffold (Vite+React+TS) + live-session dry run.
 
