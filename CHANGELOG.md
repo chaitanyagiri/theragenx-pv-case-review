@@ -4,6 +4,11 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **v2 rehearsal payload.** test-data/case_v2_sample.json — a realistic escalation
+  follow-up (myalgia → serious rhabdomyolysis, dose corrected, drug withdrawn) that
+  exercises every merge status, a whole new section, missing_fields, and all three
+  confidence bands. Why: the real v2 arrives only at the live session; this is the
+  rehearsal and demo payload.
 - **README.** API guide with real captured outputs, merge-semantics table with every
   documented judgment call, five mermaid architecture diagrams (integration, UML
   sequence, UML class, data, devops), and the Operations runbook written against

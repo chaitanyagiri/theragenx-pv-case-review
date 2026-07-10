@@ -54,7 +54,8 @@ test-data/case_v2_sample.json, then GitHub publish.
 
 ## Next
 
-1. test-data/case_v2_sample.json — hand-written follow-up exercising every merge
+1. DONE: test-data/case_v2_sample.json (all 4 statuses + new section verified live)
+2. — hand-written follow-up exercising every merge
    status; live-session rehearsal payload.
 3. GitHub repo + push (need repo name + real collaborator handle from Gaurav).
 4. Frontend scaffold (Vite+React+TS) + live-session dry run.

@@ -1,0 +1,34 @@
+{
+  "case_id": "PV-2026-0451",
+  "version": 2,
+  "case_classification": "significant",
+  "extracted_at": "2026-04-15T11:30:00Z",
+  "source_document": "followup_report_PV-2026-0451.pdf",
+  "missing_fields": ["patient.weight_kg", "adverse_event.onset_date"],
+  "sections": {
+    "patient": {
+      "initials": { "value": "M.K.", "confidence": 0.99, "source": "p.2 §1" },
+      "age": { "value": "63", "confidence": 0.94, "source": "p.2 §1" },
+      "sex": { "value": "Male", "confidence": 0.99, "source": "p.2 §1" }
+    },
+    "suspect_drug": {
+      "drug_name": { "value": "Atorvastatin", "confidence": 0.97, "source": "p.3 §3" },
+      "dose": { "value": "40 mg", "confidence": 0.95, "source": "p.3 §3" },
+      "route": { "value": "Oral", "confidence": 0.96, "source": "p.3 §3" },
+      "indication": { "value": "Hypercholesterolemia", "confidence": 0.91, "source": "p.3 §4" },
+      "action_taken": { "value": "Drug withdrawn", "confidence": 0.90, "source": "p.4 §3" }
+    },
+    "adverse_event": {
+      "event_term": { "value": "Rhabdomyolysis", "confidence": 0.89, "source": "p.4 §1" },
+      "outcome": { "value": "Recovering", "confidence": 0.76, "source": "p.5 §1" },
+      "seriousness": { "value": "Serious", "confidence": 0.92, "source": "p.5 §1" }
+    },
+    "reporter": {
+      "qualification": { "value": "Physician", "confidence": 0.95, "source": "p.1 §1" },
+      "country": { "value": "India", "confidence": 0.99, "source": "p.1 §1" }
+    },
+    "lab_results": {
+      "ck_level": { "value": "12400 U/L", "confidence": 0.88, "source": "p.6 §2" }
+    }
+  }
+}
