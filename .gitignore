@@ -1,0 +1,22 @@
+# Private material — never commit (public repo)
+BUILD_EXERCISE_BRIEF.md
+recruiter-*.md
+
+# Build output
+backend/build/
+backend/.gradle/
+frontend/node_modules/
+frontend/dist/
+
+# Runtime artifacts
+backups/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Local-only Claude settings (shared settings.json IS committed)
+.claude/settings.local.json

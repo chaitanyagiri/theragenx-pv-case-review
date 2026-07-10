@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew:*)",
+      "Bash(cd backend && ./gradlew:*)",
+      "Bash(git:*)",
+      "Bash(docker:*)",
+      "Bash(docker compose:*)",
+      "Bash(curl:*)",
+      "Bash(jq:*)",
+      "Bash(make:*)",
+      "Bash(./ops/run.sh:*)",
+      "Bash(./ops/backup.sh:*)",
+      "Bash(./ops/restore.sh:*)",
+      "Bash(bash:*)",
+      "Bash(chmod +x:*)",
+      "Bash(shellcheck:*)"
+    ]
+  }
+}
