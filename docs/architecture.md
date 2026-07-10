@@ -106,8 +106,14 @@ com.theragenx.pvcase
 │   └── trace/      TraceIdFilter (MDC key = constant, cleared in finally)
 ├── cases/          CaseController · CaseService · MergeService (pure) · CaseRepository
 │   │               CaseBootstrap (loads case_v1.json)
-│   ├── model/      CaseRecord, FieldValue, FieldStatus, SectionKeys
-│   └── dto/        CasePayload (Jakarta-validated), CaseResponse, CaseSummary
+│   ├── model/      CaseRecord, MergedField, FieldValue, FieldStatus
+│   │               (section names are opaque data keys — deliberately NO constants:
+│   │                the merge never branches on them, so it stays generic for
+│   │                unseen payloads)
+│   └── dto/        CasePayload, CaseSnapshot, SnapshotField (inbound, validated);
+│                   CaseSummary, CaseListResponse (outbound). Full cases are served
+│                   as CaseRecord directly — it IS the documented wire shape, and a
+│                   mirror DTO would be pure duplication (KISS).
 ├── queries/        QueryController · QueryService · QueryRepository
 │   ├── model/      ReviewQuery
 │   └── dto/        QueryRequest, QueryResponse

@@ -4,11 +4,18 @@ Living state of the build. Read before every task. Newest entries first within s
 
 ## Now
 
-Merge core landed (model + pure MergeService, 11 merge tests). Next slice: cases
-repository + bootstrap + endpoints.
+Cases HTTP surface landed (repository/bootstrap/service/controller, 4 endpoints,
+29 tests). Next slice: queries + health.
 
 ## Done
 
+- 2026-07-10 — `cases` HTTP surface: CaseRepository (atomic compute, version history,
+  lost-update test), CaseBootstrap (fail-loud seed via merge pipeline), CaseService
+  (sanctioned seam), CaseController (GET list/one, POST follow-ups, PUT verbatim
+  restore). Review MEDIUMs fixed in-slice: replace() via compute, 4 restore-path
+  tests, doc drift (CaseRecord served directly — no mirror DTO), InvalidFormat 400s
+  now name the exact JSON path. Verified live: bootstrap, merge over HTTP, 400s,
+  GET→PUT round-trip.
 - 2026-07-10 — `cases` core: FieldStatus/FieldValue/MergedField/CaseRecord model,
   Jakarta-validated CasePayload, pure MergeService (baseline + follow-up through one
   pipeline). Review MEDIUMs fixed in-slice: null-section validation (was NPE→500),
@@ -23,11 +30,9 @@ repository + bootstrap + endpoints.
 
 ## Next
 
-1. `cases` slice part 2: CaseRepository (ConcurrentHashMap, atomic compute, history) →
-   CaseBootstrap (case_v1.json through merge pipeline) → endpoints (GET /cases,
-   GET /cases/{id}, POST follow-ups, PUT upsert).
-2. `queries` + `health` slices.
-3. README with curl examples + test-data/case_v2_sample.json. Then Phase 1B ops.
+1. `queries` + `health` slices: POST /queries (fieldPath validated against the real
+   case via CaseService), GET /queries?caseId=, GET /health with cases_loaded.
+2. README with curl examples + test-data/case_v2_sample.json. Then Phase 1B ops.
 
 Open review items (all MEDIUM, deliberately deferred — user chose to land the slice):
 - M1: TraceIdFilter has no pinned precedence → `@Order(HIGHEST_PRECEDENCE)`.

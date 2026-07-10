@@ -4,6 +4,12 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Cases HTTP surface.** Four endpoints (list, get, follow-up merge, verbatim PUT
+  restore) on an atomic-compute in-memory store with version history and fail-loud
+  bootstrap of case_v1.json. Why: the service now serves the full case lifecycle the
+  ops scripts and frontend need; restore resets history so backup→restore is
+  idempotent. Review fixes folded in: uniform compute discipline, restore failure-path
+  tests, malformed-JSON 400s that name the offending field path.
 - **Merge core.** Domain model (FieldStatus/FieldValue/MergedField/CaseRecord),
   validated CasePayload DTO, and the pure MergeService: baseline + follow-ups through
   one pipeline, value-only comparison, untouched carry-forward, verbatim

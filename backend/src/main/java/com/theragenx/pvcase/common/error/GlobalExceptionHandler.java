@@ -1,5 +1,6 @@
 package com.theragenx.pvcase.common.error;
 
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.theragenx.pvcase.common.envelope.ApiResponse;
 import com.theragenx.pvcase.common.envelope.ErrorCodes;
 import java.util.stream.Collectors;
@@ -44,8 +45,21 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiResponse<Void>> unreadableBody(HttpMessageNotReadableException ex) {
         log.warn("Malformed request body: {}", ex.getMostSpecificCause().getMessage());
-        return respond(HttpStatus.BAD_REQUEST, ErrorCodes.VALIDATION_INVALID_PAYLOAD,
-                "Malformed JSON request body");
+        String message = "Malformed JSON request body";
+        // Name the exact path when Jackson rejected a value (e.g. a bad enum status),
+        // per the validation convention — a bare "malformed" hides which field failed.
+        if (ex.getMostSpecificCause() instanceof InvalidFormatException invalidFormat) {
+            message = "Invalid value '" + invalidFormat.getValue() + "' at '"
+                    + jsonPathOf(invalidFormat) + "'";
+        }
+        return respond(HttpStatus.BAD_REQUEST, ErrorCodes.VALIDATION_INVALID_PAYLOAD, message);
+    }
+
+    private String jsonPathOf(InvalidFormatException ex) {
+        return ex.getPath().stream()
+                .map(ref -> ref.getFieldName() != null ? ref.getFieldName()
+                        : "[" + ref.getIndex() + "]")
+                .collect(Collectors.joining("."));
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
