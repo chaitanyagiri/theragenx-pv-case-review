@@ -4,11 +4,16 @@ Living state of the build. Read before every task. Newest entries first within s
 
 ## Now
 
-Cases HTTP surface landed (repository/bootstrap/service/controller, 4 endpoints,
-29 tests). Next slice: queries + health.
+ALL 7 ENDPOINTS DONE — Phase 1A code complete (41 tests). Next: 1A close-out slice
+(README + curl examples + test-data/case_v2_sample.json), then Phase 1B ops.
 
 ## Done
 
+- 2026-07-10 — `queries` + `health` slices: POST /queries (201, field_path format +
+  existence validation via new CaseService.fieldExists seam — internal case shape no
+  longer leaks across slices), GET /queries?caseId= (empty list = 200), GET /health
+  with cases_loaded. Review MEDIUMs fixed in-slice: fieldExists seam, malformed-path
+  variant tests (trailing dot guards the split -1 limit), per-case isolation test.
 - 2026-07-10 — `cases` HTTP surface: CaseRepository (atomic compute, version history,
   lost-update test), CaseBootstrap (fail-loud seed via merge pipeline), CaseService
   (sanctioned seam), CaseController (GET list/one, POST follow-ups, PUT verbatim
@@ -30,9 +35,13 @@ Cases HTTP surface landed (repository/bootstrap/service/controller, 4 endpoints,
 
 ## Next
 
-1. `queries` + `health` slices: POST /queries (fieldPath validated against the real
-   case via CaseService), GET /queries?caseId=, GET /health with cases_loaded.
-2. README with curl examples + test-data/case_v2_sample.json. Then Phase 1B ops.
+1. Phase 1A close-out: README (run instructions, 4 curl examples, decisions
+   distilled) + test-data/case_v2_sample.json (hand-written follow-up exercising
+   every merge status — doubles as live-session rehearsal payload).
+2. Phase 1B ops: Dockerfile + compose → ops/run.sh → backup.sh/restore.sh →
+   Makefile + Operations runbook. Each failure-path-tested.
+3. GitHub repo + push (need repo name + real collaborator handle from Gaurav).
+4. Frontend scaffold (Vite+React+TS) + live-session dry run.
 
 Open review items (all MEDIUM, deliberately deferred — user chose to land the slice):
 - M1: TraceIdFilter has no pinned precedence → `@Order(HIGHEST_PRECEDENCE)`.

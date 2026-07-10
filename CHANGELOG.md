@@ -4,6 +4,11 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Queries + health — API surface complete.** POST /queries validates field_path
+  format and existence (via a new fieldExists seam that keeps the case's internal
+  shape private to its slice), GET /queries returns 200 [] for a query-less case,
+  GET /health reports cases_loaded. Why: completes all 7 endpoints; the reviewer
+  UI and ops healthchecks now have everything they need from the backend.
 - **Cases HTTP surface.** Four endpoints (list, get, follow-up merge, verbatim PUT
   restore) on an atomic-compute in-memory store with version history and fail-loud
   bootstrap of case_v1.json. Why: the service now serves the full case lifecycle the

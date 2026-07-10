@@ -36,6 +36,16 @@ public class CaseService {
                         "Case " + caseId + " not found"));
     }
 
+    /**
+     * Seam for other slices: true iff section.field exists on the case's current
+     * version. Throws NotFoundException if the case itself is unknown. Keeps the
+     * nested-map shape of a case private to this slice.
+     */
+    public boolean fieldExists(String caseId, String section, String field) {
+        Map<String, MergedField> fields = getCase(caseId).sections().get(section);
+        return fields != null && fields.containsKey(field);
+    }
+
     public List<CaseSummary> listCases() {
         return caseRepository.findAllCurrent().stream()
                 .map(c -> new CaseSummary(c.caseId(), c.version(), c.caseClassification()))
