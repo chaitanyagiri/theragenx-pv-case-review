@@ -35,6 +35,8 @@ such in the README.
 ```
 
 Error code namespaces: `validation.*` (400) · `case.not_found` (404) · `query.*` ·
+`request.*` (Spring dispatch errors: unknown path 404, bad method 405, bad content
+type 415 — mapped explicitly so they never fall into the 500 catch-all) ·
 `system.unexpected` (500, stacktrace logged never returned). Codes are constants in
 `common/envelope/ErrorCodes`.
 

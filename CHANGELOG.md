@@ -4,6 +4,12 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **`common/` layer.** Response envelope `{success, data|error, trace_id}` with
+  namespaced error codes, global exception handler (explicit mappings for Spring
+  dispatch errors — super-review caught them collapsing into 500s), trace-id filter
+  with MDC-tagged logging, snake_case JSON globally. Why: every endpoint slice from
+  here on inherits consistent errors, tracing, and wire format for free. Deferred as
+  known items: filter precedence, null-trace-id sentinel, 406 mapping (see context.md).
 - **Backend scaffold.** Spring Boot 3.5.16 (pinned — Initializr now defaults to 4.x),
   Java 17, Gradle, web + validation starters, port 8080 via `application.yml`,
   `case_v1.json` on the classpath. Why: proves the toolchain end to end (test + boot)

@@ -4,3 +4,11 @@ server:
 spring:
   application:
     name: pvcase
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+
+logging:
+  pattern:
+    # every log line carries the request's trace_id (empty outside a request)
+    level: "%5p [%X{trace_id:-}]"
