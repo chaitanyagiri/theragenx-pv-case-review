@@ -4,24 +4,31 @@ Living state of the build. Read before every task. Newest entries first within s
 
 ## Now
 
-Process scaffolding created (CLAUDE.md, docs/, context.md, CHANGELOG.md, super-review
-skill, settings). Awaiting first commit approval, then Phase 1A begins.
+Backend scaffold verified (tests green, boots on :8080). Next slice: `common/` layer.
 
 ## Done
 
+- 2026-07-10 — Spring Boot 3.5.16 scaffold in `/backend`, Java 17, port 8080,
+  `case_v1.json` moved to classpath resources. `./gradlew test` green, bootRun verified.
 - 2026-07-10 — Spec analysed, plan approved, scaffolding written. Git repo initialised.
 
 ## Next
 
-1. Spring Boot project scaffold in `/backend` (web, validation, test starters; Gradle).
-2. `common/` slice: envelope, error codes, exception handler, TraceIdFilter.
-3. `cases` slice: model + MergeService (pure) + unit tests → repository → bootstrap → endpoints.
-4. `queries` + `health` slices.
-5. README with curl examples. Then Phase 1B ops.
+1. `common/` slice: envelope, error codes, exception handler, TraceIdFilter.
+2. `cases` slice: model + MergeService (pure) + unit tests → repository → bootstrap → endpoints.
+3. `queries` + `health` slices.
+4. README with curl examples. Then Phase 1B ops.
 
 ## Problems & solutions
 
-*(log bugs here with root cause — never repeat one)*
+- 2026-07-10 — **Spring Initializr now defaults to Boot 4.1.0** (different starter
+  names: `starter-webmvc`). Root cause: no `bootVersion` param. Fix: always pass
+  `-d bootVersion=3.5.16`. Regenerated; verify `build.gradle` says 3.5.x before trusting
+  a generated project.
+- 2026-07-10 — **No JDK on this machine** (`/usr/bin/java` is the macOS stub). Fix:
+  `brew install openjdk@17` (keg-only, no sudo). Gradle needs
+  `export JAVA_HOME=/opt/homebrew/opt/openjdk@17` per shell — remember this on every
+  `./gradlew` invocation here.
 
 ## Decisions
 
