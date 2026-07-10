@@ -1,0 +1,11 @@
+# Keep the build context minimal: only backend build inputs matter.
+.git
+backend/build
+backend/.gradle
+frontend
+backups
+docs
+*.md
+.claude
+test-data
+ops

@@ -9,6 +9,9 @@ ALL 7 ENDPOINTS DONE — Phase 1A code complete (41 tests). Next: 1A close-out s
 
 ## Done
 
+- 2026-07-10 — Phase 1B Docker layer: multi-stage Dockerfile (temurin 17 jammy pinned,
+  278MB image, dep-layer caching proven 27s vs 11m cold, non-root `app`, curl for
+  healthchecks), compose with healthcheck (healthy in 11s), .dockerignore.
 - 2026-07-10 — `queries` + `health` slices: POST /queries (201, field_path format +
   existence validation via new CaseService.fieldExists seam — internal case shape no
   longer leaks across slices), GET /queries?caseId= (empty list = 200), GET /health

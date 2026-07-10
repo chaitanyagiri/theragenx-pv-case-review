@@ -4,6 +4,10 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Docker packaging.** Multi-stage build (JDK builds, JRE runs), pinned base tags,
+  non-root runtime user, dependency layer cached ahead of source, compose healthcheck
+  against /health with JVM-boot grace. Why: identical runnable artifact anywhere,
+  and health signaling the ops scripts can trust. Image: 278MB, healthy in ~11s.
 - **Queries + health — API surface complete.** POST /queries validates field_path
   format and existence (via a new fieldExists seam that keeps the case's internal
   shape private to its slice), GET /queries returns 200 [] for a query-less case,
