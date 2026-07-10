@@ -58,7 +58,7 @@ test-data/case_v2_sample.json, then GitHub publish.
 2. — hand-written follow-up exercising every merge
    status; live-session rehearsal payload.
 3. GitHub repo + push (need repo name + real collaborator handle from Gaurav).
-4. Frontend scaffold (Vite+React+TS) + live-session dry run.
+4. DONE: Frontend scaffold. Remaining: live-session dry run (day-of).
 
 Open review items (all MEDIUM, deliberately deferred — user chose to land the slice):
 - M1: TraceIdFilter has no pinned precedence → `@Order(HIGHEST_PRECEDENCE)`.

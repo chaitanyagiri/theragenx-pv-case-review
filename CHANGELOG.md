@@ -4,6 +4,9 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Frontend scaffold.** Empty Vite + React + TypeScript project in /frontend,
+  toolchain verified (installs, builds). Why: the brief allows a ready-but-empty
+  frontend before the live session; the reviewer UI gets built on the call.
 - **v2 rehearsal payload.** test-data/case_v2_sample.json — a realistic escalation
   follow-up (myalgia → serious rhabdomyolysis, dose corrected, drug withdrawn) that
   exercises every merge status, a whole new section, missing_fields, and all three
