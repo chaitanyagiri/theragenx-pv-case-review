@@ -4,6 +4,11 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **Backup + restore scripts.** Storage is in-memory, so a restart erases state —
+  these scripts are the answer. Backup checks the API envelope on every call and
+  writes atomically (temp + mv, never-clobber filenames); restore PUTs verbatim
+  snapshots (idempotent), collects per-case failures, and dry-runs offline. Why:
+  schedulable from cron with no surprises, honest exit codes for alerting.
 - **run.sh control script.** One operator entry point over docker compose: start
   waits on real /health (not hope), every docker path guarded with a human message
   when the daemon or compose v2 is missing, test runs the suite with a JDK guard

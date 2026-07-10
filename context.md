@@ -9,6 +9,11 @@ ALL 7 ENDPOINTS DONE — Phase 1A code complete (41 tests). Next: 1A close-out s
 
 ## Done
 
+- 2026-07-10 — `ops/backup.sh` + `ops/restore.sh`: envelope-checked (success flag,
+  not just HTTP) backup of all cases via GET /cases → atomic timestamped file
+  (collision-proof suffix); restore via PUT (idempotent by API design, D6) with
+  --dry-run that works offline, per-case failure collection, URL-encoded ids and
+  unsafe-id rejection. Cron-safe: stderr logs, stdout = path only, exit codes 0/1/2.
 - 2026-07-10 — `ops/run.sh`: build/start/stop/test/logs/clean with --help, docker +
   compose-v2 guards, bounded health wait (suggests `logs` on timeout), JDK guard
   that survives the macOS /usr/bin/java stub. shellcheck clean.
