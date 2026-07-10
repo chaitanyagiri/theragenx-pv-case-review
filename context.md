@@ -9,6 +9,9 @@ ALL 7 ENDPOINTS DONE — Phase 1A code complete (41 tests). Next: 1A close-out s
 
 ## Done
 
+- 2026-07-10 — `ops/run.sh`: build/start/stop/test/logs/clean with --help, docker +
+  compose-v2 guards, bounded health wait (suggests `logs` on timeout), JDK guard
+  that survives the macOS /usr/bin/java stub. shellcheck clean.
 - 2026-07-10 — Phase 1B Docker layer: multi-stage Dockerfile (temurin 17 jammy pinned,
   278MB image, dep-layer caching proven 27s vs 11m cold, non-root `app`, curl for
   healthchecks), compose with healthcheck (healthy in 11s), .dockerignore.

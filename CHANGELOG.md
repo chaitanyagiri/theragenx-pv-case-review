@@ -4,6 +4,11 @@ Newest first. Every entry: what changed and why.
 
 ## 2026-07-10
 
+- **run.sh control script.** One operator entry point over docker compose: start
+  waits on real /health (not hope), every docker path guarded with a human message
+  when the daemon or compose v2 is missing, test runs the suite with a JDK guard
+  that verifies java actually executes. Why: nobody memorizes compose incantations
+  at 2am.
 - **Docker packaging.** Multi-stage build (JDK builds, JRE runs), pinned base tags,
   non-root runtime user, dependency layer cached ahead of source, compose healthcheck
   against /health with JVM-boot grace. Why: identical runnable artifact anywhere,
